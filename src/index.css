@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #090505;
+    color: #f5e29f;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Turns pure white backgrounds on pencil sketches invisible over parchment */
+.blend-ink {
+  mix-blend-mode: multiply;
+}
+@keyframes foilSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  45%, 100% { transform: translateX(240%) skewX(-20deg); }
+}
+
+@keyframes diyaFlicker {
+  0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.92; }
+  35% { transform: scale(1.06, 0.96) rotate(1.5deg); opacity: 1; }
+  70% { transform: scale(0.96, 1.04) rotate(-1deg); opacity: 0.85; }
+}
+
+@keyframes bellSway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+.animate-foil-sweep {
+  animation: foilSweep 4.8s infinite ease-in-out;
+}
+
+.animate-diya {
+  transform-origin: bottom center;
+  animation: diyaFlicker 2.4s infinite ease-in-out;
+}
+
+.animate-bell {
+  transform-origin: top center;
+  animation: bellSway 4.2s infinite ease-in-out;
+}
